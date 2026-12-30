@@ -1,6 +1,8 @@
 # Chroma v1.0
 
-Run python -m http.server 8000 in this directory and open http://localhost:8000 on the same computer. For phone use, deploy over HTTPS. No build step.
+[Open Chroma on GitHub Pages](https://whitemonsterex.github.io/Chroma/)
+
+For local development, run python -m http.server 8000 in this directory and open http://localhost:8000 on the same computer. For phone use, deploy over HTTPS. No build step.
 
 ## Drawing
 
