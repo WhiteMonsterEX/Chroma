@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>Chroma · Tracing studio</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="192.png" />
+    <link rel="apple-touch-icon" href="192.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><img src="192.png" alt="" />CHROMA</b>
+      <button id="camera"><i></i><span>Camera off</span></button>
+      <button id="swap" title="Switch camera" hidden></button>
+      <button id="settings" title="Studio settings"></button>
+    </header>
+    <main>
+      <div
+        id="frame"
+        tabindex="0"
+        aria-label="Tracing surface. Use arrows to move, plus and minus to scale."
+      >
+        <video muted playsinline autoplay></video
+        ><img id="photo" alt="" draggable="false" /><canvas
+          id="edges"
+          hidden
+        ></canvas>
+        <div id="lines" hidden></div>
+      </div>
+      <section id="welcome">
+        <canvas
+          id="ribbon"
+          width="1000"
+          height="580"
+          aria-hidden="true"
+        ></canvas>
+        <h1>Tracing studio</h1>
+        <p>Layer a reference over your live camera.</p>
+        <button class="primary" id="start">Start camera</button>
+        <button id="browse">Import image</button>
+      </section>
+      <button class="primary" id="add" hidden>Import image</button>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <footer>
+      <div id="dock">
+        <label id="alpha"
+          >Opacity
+          <input
+            type="range"
+            id="opacity"
+            aria-label="Opacity"
+            value="50"
+          /><output>50%</output></label
+        >
+        <nav aria-label="Drawing tools">
+          <button id="replace">Image</button><button id="adjust">Adjust</button
+          ><button id="sketch">Sketch</button><button id="grid">Grid</button
+          ><button id="ghost">Ghost</button><button id="lock">Lock</button>
+        </nav>
+        <button id="focusMode" title="Toggle workspace mode"></button>
+      </div>
+    </footer>
+    <input type="file" id="file" accept="image/*" hidden />
+    <dialog aria-labelledby="heading">
+      <div class="row">
+        <strong id="heading"></strong><button id="close" title="Close"></button>
+      </div>
+      <article id="transform">
+        <label
+          >Scale
+          <input id="scale" type="range" min="5" max="1000" /><output></output
+        ></label>
+        <label
+          >Angle
+          <input id="angle" type="range" min="-180" max="180" /><output></output
+        ></label>
+        <div class="row">
+          <button id="horizontal">Flip X</button
+          ><button id="vertical">Flip Y</button
+          ><button id="reset">Reset</button>
+        </div>
+      </article>
+      <article id="prefs">
+        <label
+          >Grid divisions
+          <input id="divisions" type="range" min="2" max="20" /><output></output
+        ></label>
+        <label>Keep screen awake <input id="awake" type="checkbox" /></label>
+        <p id="power"></p>
+        <p>
+          Your last reference and settings are saved in this browser when
+          storage is available. Camera footage stays live and is never saved.
+        </p>
+        <button id="clear">Reset session</button>
+      </article>
+    </dialog>
+  </body>
+</html>
