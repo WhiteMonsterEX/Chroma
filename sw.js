@@ -1,11 +1,12 @@
-const cacheName = "chroma-studio-v1.0";
+const cacheName = "chroma-studio-v1.0.1";
 const assets = [
   "./",
   "index.html",
   "style.css",
   "studio.js",
-  "192.png",
-  "512.png",
+  "chroma-180.png",
+  "chroma-192.png",
+  "chroma-512.png",
   "manifest.webmanifest",
 ];
 self.oninstall = (e) =>
